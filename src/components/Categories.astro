@@ -1,0 +1,74 @@
+---
+const categories = [
+  {
+    name: "Love & Forgiveness",
+    description: "Exploring the power of compassion and letting go",
+    icon: "❤️",
+    color: "bg-secondary-50 text-secondary-700"
+  },
+  {
+    name: "Leadership & Change",
+    description: "Insights on authentic leadership and growth",
+    icon: "🌟",
+    color: "bg-secondary-50 text-secondary-700"
+  },
+  {
+    name: "Reflections & Philosophy",
+    description: "Contemplating life's deeper questions",
+    icon: "🔮",
+    color: "bg-secondary-50 text-secondary-700"
+  },
+  {
+    name: "Personal Growth",
+    description: "Journeys of self-discovery and transformation",
+    icon: "🌱",
+    color: "bg-secondary-50 text-secondary-700"
+  },
+  {
+    name: "Women & the World",
+    description: "Perspectives on feminine wisdom and impact",
+    icon: "✨",
+    color: "bg-secondary-50 text-secondary-700"
+  }
+];
+---
+
+<section id="categories" class="py-20 bg-delft">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14 animate-on-scroll" style="transform: translateY(20px);">
+      <h2 class="text-3xl md:text-4xl font-serif text-champagne mb-4">Explore by Theme</h2>
+      <p class="text-champagne max-w-2xl mx-auto">
+        Find writings that speak to your current season and interests.
+      </p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {categories.map((category, index) => (
+        <a 
+          href="#" 
+          class="p-6 rounded-xl shadow-soft hover:shadow-elegant transition-all duration-300 bg-delft-light group animate-on-scroll" 
+          style={`transform: translateY(20px); transition-delay: ${index * 100}ms`}
+        >
+          <div class={`inline-flex items-center justify-center w-12 h-12 rounded-full ${category.color} mb-4`}>
+            <span class="text-2xl">{category.icon}</span>
+          </div>
+          
+          <h3 class="font-serif text-xl text-champagne mb-2 group-hover:text-secondary-300 transition-colors">
+            {category.name}
+          </h3>
+          
+          <p class="text-champagne text-sm mb-4">
+            {category.description}
+          </p>
+          
+          <span class="inline-flex items-center text-sm font-medium text-secondary-300">
+            Browse Articles
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,175 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Subscribe & Contact | Gayu Mini Bites">
+  <Header />
+  <main>
+    <section class="relative min-h-screen pt-32 pb-20 animate-fade-in">
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-scroll>
+          <h1 class="text-5xl md:text-6xl font-serif text-champagne mb-6">Join the Journey</h1>
+          <p class="text-xl text-champagne/90 max-w-3xl mx-auto leading-relaxed">
+            Connect with me through our newsletter or reach out directly. I'd love to hear from you.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <!-- Newsletter Section -->
+          <div class="bg-delft-light/60 backdrop-blur-sm rounded-2xl p-8 shadow-lg flex flex-col" data-scroll>
+            <h2 class="text-3xl font-serif text-champagne mb-6">Subscribe for our Monthly Take-aways and Goodies</h2>
+            
+            <!-- Featured Image -->
+            <div class="mb-8 flex justify-center">
+              <div class="relative w-64 h-48 overflow-hidden rounded-xl shadow-lg">
+                <img 
+                  src="/05 copy.jpg" 
+                  alt="Keep Calm and Carry On Teaching - Monthly Take-aways and Goodies" 
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-black/5"></div>
+              </div>
+            </div>
+            
+            <!-- Google Form Integration -->
+            <div class="flex-grow flex flex-col justify-center">
+              <Newsletter />
+            </div>
+          </div>
+
+          <!-- Consultation Section -->
+          <div class="bg-delft-light/60 backdrop-blur-sm rounded-2xl p-8 shadow-lg flex flex-col" data-scroll>
+            <h2 class="text-3xl font-serif text-champagne mb-6">Book a Consultation</h2>
+            
+            <!-- Consultation Form -->
+            <div class="flex-grow">
+              <form class="space-y-6 h-full flex flex-col" id="consultation-form">
+                <div class="flex-grow space-y-6">
+                  <div>
+                    <label for="name" class="block text-champagne mb-2">Name</label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      class="w-full px-4 py-3 rounded-lg border border-delft bg-delft-light text-champagne placeholder-champagne/50 focus:ring-2 focus:ring-secondary-300 focus:border-secondary-300 transition-colors"
+                      required
+                    />
+                  </div>
+                  
+                  <div>
+                    <label for="consultation-email" class="block text-champagne mb-2">Email</label>
+                    <input
+                      type="email"
+                      id="consultation-email"
+                      name="email"
+                      class="w-full px-4 py-3 rounded-lg border border-delft bg-delft-light text-champagne placeholder-champagne/50 focus:ring-2 focus:ring-secondary-300 focus:border-secondary-300 transition-colors"
+                      required
+                    />
+                  </div>
+                  
+                  <div>
+                    <label for="subject" class="block text-champagne mb-2">Subject</label>
+                    <select
+                      id="subject"
+                      name="subject"
+                      class="w-full px-4 py-3 rounded-lg border border-delft bg-delft-light text-champagne focus:ring-2 focus:ring-secondary-300 focus:border-secondary-300 transition-colors"
+                      required
+                    >
+                      <option value="">Select a topic</option>
+                      <option value="workshop">Workshop Inquiry</option>
+                      <option value="consultation">School Consultation</option>
+                      <option value="speaking">Speaking Engagement</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <label for="message" class="block text-champagne mb-2">Message</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows="4"
+                      class="w-full px-4 py-3 rounded-lg border border-delft bg-delft-light text-champagne placeholder-champagne/50 focus:ring-2 focus:ring-secondary-300 focus:border-secondary-300 transition-colors"
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+                
+                <div class="mt-6">
+                  <button
+                    type="submit"
+                    id="consultation-submit"
+                    class="w-full bg-secondary-500 text-delft font-medium py-3 px-6 rounded-lg hover:bg-secondary-600 transition-colors shadow-soft hover:shadow-md"
+                  >
+                    Send Message
+                  </button>
+                  
+                  <div id="consultation-message" class="text-center hidden mt-4"></div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const consultationForm = document.getElementById('consultation-form');
+    const consultationSubmit = document.getElementById('consultation-submit');
+    const consultationMessage = document.getElementById('consultation-message');
+
+    consultationForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(consultationForm);
+      const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        subject: formData.get('subject'),
+        message: formData.get('message')
+      };
+
+      // Show loading state
+      consultationSubmit.textContent = 'Sending...';
+      consultationSubmit.disabled = true;
+      consultationMessage.classList.add('hidden');
+
+      try {
+        const response = await fetch('/api/send-email', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            formType: 'consultation',
+            formData: data
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          consultationMessage.textContent = 'Thank you for your message! We\'ll get back to you soon.';
+          consultationMessage.className = 'text-center text-secondary-300 mt-4';
+          consultationForm.reset();
+        } else {
+          throw new Error(result.error || 'Message failed to send');
+        }
+      } catch (error) {
+        consultationMessage.textContent = 'There was an error sending your message. Please try again.';
+        consultationMessage.className = 'text-center text-red-400 mt-4';
+      } finally {
+        consultationSubmit.textContent = 'Send Message';
+        consultationSubmit.disabled = false;
+        consultationMessage.classList.remove('hidden');
+      }
+    });
+  });
+</script>

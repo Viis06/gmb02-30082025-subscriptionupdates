@@ -1,0 +1,129 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout title="TAC Provocations Workshop | Gayu Mini Bites">
+  <Header />
+  <main>
+    <section class="relative min-h-screen pt-32 pb-20 animate-fade-in">
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Back Button -->
+        <div class="mb-8" data-scroll>
+          <a 
+            href="/workshops" 
+            class="inline-flex items-center px-6 py-3 bg-secondary-500 text-delft rounded-xl hover:bg-secondary-600 transition-all duration-300 shadow-lg font-semibold hover:scale-105"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Workshops
+          </a>
+        </div>
+
+        <!-- Header -->
+        <div class="text-center mb-12" data-scroll>
+          <span class="inline-block bg-secondary-300/20 text-secondary-300 text-sm font-semibold px-4 py-2 rounded-full mb-4">
+            Specialized Programs
+          </span>
+          <h1 class="text-4xl md:text-5xl font-serif text-champagne mb-6 drop-shadow-lg">
+            TAC Provocations
+          </h1>
+          <p class="text-xl text-champagne/90 leading-relaxed drop-shadow-md">
+            Powerful Provocations - Sparking Inquiry from the Start
+          </p>
+        </div>
+
+        <!-- Content -->
+        <div class="space-y-8">
+          
+          <!-- Workshop Theme -->
+          <div class="bg-delft-light/60 backdrop-blur-sm p-8 rounded-xl shadow-lg" data-scroll>
+            <h2 class="text-2xl font-serif text-champagne mb-4 drop-shadow-md">🌟 Workshop Theme</h2>
+            <p class="text-champagne/90 leading-relaxed text-lg font-medium">
+              Powerful Provocations - Sparking Inquiry from the Start
+            </p>
+          </div>
+
+          <!-- Workshop Outcomes and Key Take-aways -->
+          <div class="bg-delft-light/60 backdrop-blur-sm p-8 rounded-xl shadow-lg" data-scroll>
+            <h3 class="text-xl font-serif text-champagne mb-6 drop-shadow-md">Workshop Outcomes and Key Take-aways</h3>
+            
+            <div class="space-y-6">
+              <!-- Attendees gain familiarity with -->
+              <div class="bg-delft/30 p-6 rounded-lg">
+                <h4 class="font-semibold text-secondary-300 mb-4 text-lg">Attendees gain familiarity with:</h4>
+                
+                <div class="space-y-4">
+                  <div class="bg-delft/40 p-4 rounded-lg">
+                    <h5 class="font-semibold text-secondary-300 mb-2">1. T – Transdisciplinary Theme</h5>
+                    <p class="text-sm text-champagne/90">Understanding how to connect learning across subject areas through meaningful themes.</p>
+                  </div>
+                  
+                  <div class="bg-delft/40 p-4 rounded-lg">
+                    <h5 class="font-semibold text-secondary-300 mb-2">2. A – Action or Emotion Trigger</h5>
+                    <p class="text-sm text-champagne/90">Creating provocations that evoke emotional responses and inspire action.</p>
+                  </div>
+                  
+                  <div class="bg-delft/40 p-4 rounded-lg">
+                    <h5 class="font-semibold text-secondary-300 mb-2">3. C – Conceptual Angle</h5>
+                    <p class="text-sm text-champagne/90">Designing provocations that lead to deep conceptual understanding.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Additional outcomes -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-delft/30 p-4 rounded-lg">
+                  <h4 class="font-semibold text-secondary-300 mb-2">Student Response Opportunities</h4>
+                  <p class="text-sm text-champagne/90">Creating meaningful ways for students to engage and respond</p>
+                </div>
+                
+                <div class="bg-delft/30 p-4 rounded-lg">
+                  <h4 class="font-semibold text-secondary-300 mb-2">What Makes a Provocation Powerful</h4>
+                  <p class="text-sm text-champagne/90">Key elements that transform ordinary activities into compelling learning experiences</p>
+                </div>
+                
+                <div class="bg-delft/30 p-4 rounded-lg">
+                  <h4 class="font-semibold text-secondary-300 mb-2">3 Real Classroom Examples</h4>
+                  <p class="text-sm text-champagne/90">Practical, tested provocations from actual classroom settings</p>
+                </div>
+                
+                <div class="bg-delft/30 p-4 rounded-lg">
+                  <h4 class="font-semibold text-secondary-300 mb-2">Mini-Framework for Planning</h4>
+                  <p class="text-sm text-champagne/90">A structured approach to designing effective provocations</p>
+                </div>
+              </div>
+
+              <!-- Free downloadable -->
+              <div class="bg-gradient-to-r from-secondary-500/20 to-secondary-300/20 backdrop-blur-sm p-6 rounded-lg border border-secondary-300/30">
+                <h4 class="font-semibold text-secondary-300 mb-2 flex items-center">
+                  <span class="bg-secondary-300/30 text-secondary-300 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">📥</span>
+                  Free Downloadable Provocation Planner
+                </h4>
+                <p class="text-sm text-champagne/90">A practical tool you can use immediately to plan and implement your own provocations.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Back Button at Bottom -->
+          <div class="text-center pt-8" data-scroll>
+            <a 
+              href="/workshops" 
+              class="inline-flex items-center px-8 py-4 bg-secondary-500 text-delft rounded-xl hover:bg-secondary-600 transition-all duration-300 shadow-xl font-bold text-lg border-2 border-white/30 hover:border-white/50 hover:scale-105"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              Back to All Workshops
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

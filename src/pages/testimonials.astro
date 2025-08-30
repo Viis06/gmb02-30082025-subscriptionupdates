@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Footer from '../components/Footer.astro';
+
+---
+
+<Layout title="Testimonials | Gayu Mini Bites">
+  <Header />
+  <main>
+    <section class="relative min-h-screen pt-32 pb-20 animate-fade-in">
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-scroll>
+          <h1 class="text-5xl md:text-6xl font-serif text-champagne mb-6">What People Say</h1>
+          <p class="text-xl text-champagne/90 max-w-3xl mx-auto leading-relaxed">
+            Hear from educators and leaders who have experienced transformative growth through our programs.
+          </p>
+        </div>
+        <Testimonials />
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

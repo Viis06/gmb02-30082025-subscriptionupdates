@@ -1,0 +1,143 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { path: '/', label: 'Home' },
+  { path: 'https://minibites3.wordpress.com/my-writings/', label: 'My Writings', isExternal: true },
+  { path: '/workshops', label: 'Workshops' },
+  { path: '/testimonials', label: 'Testimonials' },
+  { path: '/achievements', label: 'Achievements' },
+  { path: '/subscribe', label: 'Join the Journey', isButton: true }
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-delft/80 backdrop-blur-sm animate-fade-in" id="main-header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center py-4 md:py-6">
+      <!-- Logo -->
+      <a href="/" class="flex items-center hover-lift">
+        <img 
+          src="/GMB Logo 04.png" 
+          alt="Gayu Mini Bites Logo" 
+          class="w-10 h-10 md:w-12 md:h-12 mr-3 drop-shadow-lg"
+          width="48"
+          height="48"
+        />
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight text-champagne">
+          <span class="text-secondary-500 font-black">Gayu Mini</span> Bites
+        </h1>
+      </a>
+
+      <!-- Mobile menu button -->
+      <button id="menu-toggle" class="md:hidden flex items-center p-2 text-champagne hover:text-secondary-500 transition-colors" aria-label="Toggle menu">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center space-x-8">
+        {navItems.map(item => (
+          item.isButton ? (
+            <a 
+              href={item.path} 
+              class="ml-4 px-5 py-2 rounded-full bg-secondary-500 text-delft hover:bg-secondary-600 transition-all duration-300 shadow-soft hover:shadow-lg hover:-translate-y-1 font-medium"
+              target={item.isExternal ? "_blank" : undefined}
+              rel={item.isExternal ? "noopener noreferrer" : undefined}
+            >
+              {item.label}
+            </a>
+          ) : (
+            <a 
+              href={item.path} 
+              class={`text-champagne hover:text-secondary-500 transition-all duration-300 py-1 border-b-2 hover:-translate-y-1 font-medium ${
+                currentPath === item.path ? 'border-secondary-500' : 'border-transparent hover:border-secondary-300'
+              }`}
+              target={item.isExternal ? "_blank" : undefined}
+              rel={item.isExternal ? "noopener noreferrer" : undefined}
+            >
+              {item.label}
+            </a>
+          )
+        ))}
+      </nav>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <div id="mobile-menu" class="hidden md:hidden bg-delft/95 backdrop-blur-sm shadow-lg absolute top-full left-0 right-0">
+    <div class="px-2 pt-2 pb-4 space-y-1 border-t border-champagne/10">
+      {navItems.map(item => (
+        <a 
+          href={item.path} 
+          class={item.isButton 
+            ? "block px-3 py-3 mt-3 text-center rounded-full bg-secondary-500 text-delft hover:bg-secondary-600 transition-all duration-300 shadow-soft hover:shadow-lg font-medium"
+            : `block px-3 py-3 text-champagne hover:bg-delft/50 hover:text-secondary-500 rounded-md transition-all duration-300 font-medium ${
+                currentPath === item.path ? 'bg-delft/30' : ''
+              }`
+          }
+          target={item.isExternal ? "_blank" : undefined}
+          rel={item.isExternal ? "noopener noreferrer" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script>
+  // Handle scroll behavior and mobile menu
+  document.addEventListener('DOMContentLoaded', () => {
+    const header = document.getElementById('main-header');
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    // Handle header transparency on scroll
+    const handleScroll = () => {
+      if (window.scrollY > 10) {
+        header.classList.add('shadow-soft');
+        header.classList.remove('bg-delft/80');
+        header.classList.add('bg-delft/95');
+      } else {
+        header.classList.remove('shadow-soft');
+        header.classList.add('bg-delft/80');
+        header.classList.remove('bg-delft/95');
+      }
+    };
+    
+    // Initial check
+    handleScroll();
+    
+    // Add scroll listener
+    window.addEventListener('scroll', handleScroll);
+    
+    // Mobile menu toggle with animation
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      if (!mobileMenu.classList.contains('hidden')) {
+        mobileMenu.style.animation = 'slideDown 0.3s ease-out';
+      }
+    });
+    
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+  });
+</script>
+
+<style>
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
